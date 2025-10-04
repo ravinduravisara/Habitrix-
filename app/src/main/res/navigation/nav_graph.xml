@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/habitsFragment">
+
+    <fragment
+        android:id="@+id/habitsFragment"
+        android:name="com.sliit.wellness.ui.habits.HabitsFragment"
+        android:label="@string/nav_habits" />
+
+    <fragment
+        android:id="@+id/moodFragment"
+        android:name="com.sliit.wellness.ui.mood.MoodFragment"
+        android:label="@string/nav_mood" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.sliit.wellness.ui.settings.SettingsFragment"
+        android:label="@string/nav_settings" />
+
+    <fragment
+        android:id="@+id/moodTrendFragment"
+        android:name="com.sliit.wellness.chart.MoodTrendFragment"
+        android:label="@string/nav_trend" />
+
+    <fragment
+        android:id="@+id/hydrationFragment"
+        android:name="com.sliit.wellness.ui.hydration.HydrationFragment"
+        android:label="@string/hydration_title" />
+</navigation>

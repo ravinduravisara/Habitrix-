@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- existing colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- added for progress styling -->
+    <color name="progress_track">#FFE0E0E0</color>
+    <color name="progress_indicator">#FF4CAF50</color>
+    <!-- newly added for habit row styling -->
+    <color name="gray">#FF757575</color>
+    <color name="teal_200">#FF80CBC4</color>
+    <!-- missing color used by bg_habit_card -->
+    <color name="light_gray">#FFBDBDBD</color>
+    <!-- FAB brand color -->
+    <color name="fab_purple">#6200EE</color>
+</resources>
