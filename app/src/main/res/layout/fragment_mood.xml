@@ -137,7 +137,7 @@
                     android:text="@string/mood_add"
                     app:icon="@android:drawable/ic_input_add"
                     app:iconTint="@android:color/white"
-                    app:backgroundTint="?attr/colorPrimary"
+                    android:backgroundTint="#CF9BD9"
                     app:tint="@android:color/white"
                     app:hideMotionSpec="@animator/m3_extended_fab_hide_motion_spec"
                     app:showMotionSpec="@animator/m3_extended_fab_show_motion_spec" />

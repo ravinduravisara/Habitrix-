@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:contentDescription="@string/habit_add"
                 app:fabSize="mini"
-                app:backgroundTint="@color/fab_purple"
+                android:backgroundTint="#CF9BD9"
                 app:srcCompat="@drawable/ic_add"
                 app:tint="@android:color/white" />
 
@@ -68,7 +68,7 @@
                 android:layout_marginStart="8dp"
                 android:contentDescription="@string/habit_delete"
                 app:fabSize="mini"
-                app:backgroundTint="@android:color/holo_red_dark"
+                app:backgroundTint="#DB5757"
                 app:srcCompat="@android:drawable/ic_delete"
                 app:tint="@android:color/white" />
         </LinearLayout>
