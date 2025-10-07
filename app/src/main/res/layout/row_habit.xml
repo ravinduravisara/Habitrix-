@@ -61,6 +61,18 @@
                 app:srcCompat="@drawable/ic_add"
                 app:tint="@android:color/white" />
 
+            <!-- Edit habit -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/habit_edit"
+                app:fabSize="mini"
+                android:backgroundTint="#FFA726"
+                app:srcCompat="@drawable/ic_edit"
+                app:tint="@android:color/white" />
+
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/btnDelete"
                 android:layout_width="wrap_content"

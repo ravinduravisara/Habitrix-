@@ -54,4 +54,6 @@
     <string name="hydration_interval_prompt">Enter reminder interval (hours)</string>
     <string name="hydration_invalid_input">Invalid input</string>
     <string name="hydration_saved">Saved</string>
+    <string name="habit_row_progress_fmt">%1$d / %2$d</string>
+    <string name="habit_row_percent_fmt">%1$d%%</string>
 </resources>

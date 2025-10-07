@@ -9,6 +9,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.sliit.wellness.R
+import com.sliit.wellness.data.model.Habit
 import com.sliit.wellness.data.prefs.PrefStore
 import com.sliit.wellness.data.repo.HabitRepository
 import com.sliit.wellness.databinding.FragmentHabitsBinding
@@ -53,7 +54,8 @@ class HabitsFragment : Fragment() {
                 repo.incrementToday(habit.id)
                 refresh()
             },
-            onDelete = { habit -> confirmDelete(habit) }
+            onDelete = { habit -> confirmDelete(habit) },
+            onEdit = { habit -> openEditDialog(habit) }
         )
         binding.habitsRecycler.layoutManager = LinearLayoutManager(requireContext())
         binding.habitsRecycler.adapter = adapter
@@ -74,7 +76,21 @@ class HabitsFragment : Fragment() {
         }.show(childFragmentManager, "addHabit")
     }
 
-    private fun confirmDelete(habit: com.sliit.wellness.data.model.Habit) {
+    private fun openEditDialog(habit: Habit) {
+        AddEditHabitDialog(existing = habit) { title, target ->
+            val updated = habit.copy(
+                title = title,
+                targetPerDay = target,
+                completionsToday = if (target > 0) habit.completionsToday.coerceAtMost(target) else habit.completionsToday
+            )
+            repo.upsert(updated)
+            Toast.makeText(requireContext(), getString(R.string.habit_edit), Toast.LENGTH_SHORT).show()
+            WidgetUpdater.refreshHabitSummary(requireContext())
+            refresh()
+        }.show(childFragmentManager, "editHabit")
+    }
+
+    private fun confirmDelete(habit: Habit) {
         AlertDialog.Builder(requireContext())
             .setTitle(getString(R.string.habit_delete_title))
             .setMessage(getString(R.string.habit_delete_message))
