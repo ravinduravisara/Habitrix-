@@ -9,6 +9,30 @@
     android:background="@drawable/bg_settings_gradient"
     android:gravity="center">
 
+    <!-- Toggle -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/trendToggleGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:singleSelection="true"
+        app:selectionRequired="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnWeeklyTrend"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Weekly" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDailyTrend"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daily" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
     <!-- Title -->
     <TextView
         android:id="@+id/chartTitle"
@@ -54,7 +78,7 @@
                 android:id="@+id/trendEmpty"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="No mood data yet for the weekly trend"
+                android:text="No mood data yet for the selected period"
                 android:textSize="14sp"
                 android:textColor="@color/gray"
                 android:layout_marginTop="8dp" />
