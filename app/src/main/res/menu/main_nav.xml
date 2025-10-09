@@ -7,7 +7,7 @@
     <item
         android:id="@+id/moodFragment"
         android:icon="@android:drawable/ic_menu_edit"
-        android:title="@string/nav_mood" />
+        android:title="Mood Journal" />
     <item
         android:id="@+id/moodTrendFragment"
         android:icon="@android:drawable/ic_menu_week"
