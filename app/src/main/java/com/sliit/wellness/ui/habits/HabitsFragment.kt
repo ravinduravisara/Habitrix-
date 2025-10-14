@@ -24,7 +24,7 @@ class HabitsFragment : Fragment() {
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        repo = HabitRepository(PrefStore(context))
+        repo = HabitRepository.getInstance(context)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

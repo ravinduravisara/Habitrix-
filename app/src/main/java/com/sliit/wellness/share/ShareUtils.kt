@@ -11,7 +11,7 @@ import java.util.Locale
 
 object ShareUtils {
     fun shareMoodSummary(context: Context) {
-        val repo = MoodRepository(PrefStore(context))
+        val repo = MoodRepository.getInstance(context)
         val list = repo.getAll().take(10)
         val fmt = SimpleDateFormat("MMM d HH:mm", Locale.getDefault())
         val body = buildString {

@@ -59,4 +59,5 @@
     <!-- New mood trend strings -->
     <string name="weekly_mood_trend">Weekly Mood Trend</string>
     <string name="daily_mood_segments">Today Mood Segments</string>
+    <string name="mood_trend_empty">No mood data yet today</string>
 </resources>

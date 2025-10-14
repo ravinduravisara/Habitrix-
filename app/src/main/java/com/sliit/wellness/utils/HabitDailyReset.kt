@@ -2,7 +2,6 @@ package com.sliit.wellness.utils
 
 import android.content.Context
 import android.util.Log
-import com.sliit.wellness.data.model.Habit
 import com.sliit.wellness.data.prefs.PrefKeys
 import com.sliit.wellness.data.prefs.PrefStore
 import com.sliit.wellness.data.repo.HabitRepository

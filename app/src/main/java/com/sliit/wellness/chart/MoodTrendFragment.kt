@@ -12,7 +12,6 @@ import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.data.BarEntry
 import com.github.mikephil.charting.formatter.ValueFormatter
 import com.sliit.wellness.R
-import com.sliit.wellness.data.prefs.PrefStore
 import com.sliit.wellness.data.repo.MoodRepository
 import com.sliit.wellness.databinding.FragmentMoodTrendBinding
 import com.sliit.wellness.domain.GetMoodTrendDay
@@ -30,7 +29,7 @@ class MoodTrendFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        repo = MoodRepository(PrefStore(requireContext()))
+        repo = MoodRepository.getInstance(requireContext())
 
         // Setup toggle
         binding.trendToggleGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->

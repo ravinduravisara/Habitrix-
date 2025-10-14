@@ -1,24 +1,19 @@
 package com.sliit.wellness.data.repo
 
+import android.content.Context
+import com.sliit.wellness.data.db.AppDatabase
 import com.sliit.wellness.data.model.Habit
-import com.sliit.wellness.data.prefs.PrefKeys
-import com.sliit.wellness.data.prefs.PrefStore
-import com.sliit.wellness.utils.Json
+import com.sliit.wellness.data.model.toEntity
+import com.sliit.wellness.data.model.toModel
 import java.util.UUID
 
-class HabitRepository(private val prefs: PrefStore) {
-    private fun load(): MutableList<Habit> =
-        Json.fromJson<List<Habit>>(prefs.getString(PrefKeys.HABITS)).orEmpty().toMutableList()
+class HabitRepository private constructor(context: Context) {
+    private val dao = AppDatabase.get(context).habitDao()
 
-    private fun persist(list: List<Habit>) = prefs.putString(PrefKeys.HABITS, Json.toJson(list))
-
-    fun getAll(): List<Habit> = load().filter { !it.archived }
+    fun getAll(): List<Habit> = dao.getActive().map { it.toModel() }
 
     fun upsert(habit: Habit) {
-        val list = load()
-        val index = list.indexOfFirst { it.id == habit.id }
-        if (index >= 0) list[index] = habit else list.add(habit)
-        persist(list)
+        dao.insert(habit.toEntity())
     }
 
     fun create(title: String, targetPerDay: Int): Habit {
@@ -28,26 +23,22 @@ class HabitRepository(private val prefs: PrefStore) {
     }
 
     fun incrementToday(id: String) {
-        val list = load()
-        val idx = list.indexOfFirst { it.id == id }
-        if (idx >= 0) {
-            val h = list[idx]
-            val newCount = (h.completionsToday + 1).coerceAtMost(h.targetPerDay.takeIf { it > 0 } ?: Int.MAX_VALUE)
-            list[idx] = h.copy(completionsToday = newCount)
-            persist(list)
-        }
+        val current = dao.getAll().firstOrNull { it.id == id } ?: return
+        val newCount = (current.completionsToday + 1).coerceAtMost(current.targetPerDay.takeIf { it > 0 } ?: Int.MAX_VALUE)
+        dao.insert(current.copy(completionsToday = newCount))
     }
 
     fun updateAll(habits: List<Habit>) {
-        persist(habits)
+        dao.insertAll(habits.map { it.toEntity() })
     }
 
-    fun delete(id: String) {
-        val list = load()
-        val idx = list.indexOfFirst { it.id == id }
-        if (idx >= 0) {
-            list.removeAt(idx)
-            persist(list)
+    fun delete(id: String) { dao.delete(id) }
+    fun importAll(habits: List<Habit>) { if (habits.isNotEmpty()) dao.insertAll(habits.map { it.toEntity() }) }
+
+    companion object {
+        @Volatile private var INSTANCE: HabitRepository? = null
+        fun getInstance(context: Context): HabitRepository = INSTANCE ?: synchronized(this) {
+            INSTANCE ?: HabitRepository(context.applicationContext).also { INSTANCE = it }
         }
     }
 }

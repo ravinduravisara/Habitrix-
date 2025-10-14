@@ -34,15 +34,56 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <FrameLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Daily Mood Trend Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="12dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/dailyMoodTrendTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/daily_mood_segments"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+                        <TextView
+                            android:id="@+id/dailyMoodTrendEmpty"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/mood_trend_empty"
+                            android:visibility="gone"
+                            android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
+
+                        <com.github.mikephil.charting.charts.BarChart
+                            android:id="@+id/dailyMoodChart"
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
+                            android:layout_marginTop="8dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
                 <!-- Recycler list -->
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/moodRecycler"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:clipToPadding="false"
                     android:paddingStart="16dp"
                     android:paddingTop="12dp"
@@ -55,9 +96,9 @@
                     android:id="@+id/moodEmptyContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
                     android:layout_marginStart="24dp"
                     android:layout_marginEnd="24dp"
+                    android:layout_marginTop="40dp"
                     android:visibility="gone"
                     app:cardUseCompatPadding="true"
                     app:cardCornerRadius="20dp"
@@ -108,35 +149,34 @@
                             android:contentDescription="@string/mood_add" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
-
-                <!-- Loading indicator (optional) -->
-                <com.google.android.material.progressindicator.CircularProgressIndicator
-                    android:id="@+id/moodLoading"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:visibility="gone" />
-
-                <!-- Primary action: Add mood -->
-                <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-                    android:id="@+id/btnAddMood"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginEnd="20dp"
-                    android:layout_marginBottom="24dp"
-                    android:minHeight="56dp"
-                    android:contentDescription="@string/mood_add"
-                    android:text="@string/mood_add"
-                    app:icon="@android:drawable/ic_input_add"
-                    app:iconTint="@android:color/white"
-                    android:backgroundTint="#CF9BD9"
-                    app:tint="@android:color/white"
-                    app:hideMotionSpec="@animator/m3_extended_fab_hide_motion_spec"
-                    app:showMotionSpec="@animator/m3_extended_fab_show_motion_spec" />
-
-            </FrameLayout>
+            </LinearLayout>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- Primary action: Add mood -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnAddMood"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="24dp"
+        android:minHeight="56dp"
+        android:contentDescription="@string/mood_add"
+        android:text="@string/mood_add"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="@android:color/white"
+        android:backgroundTint="#CF9BD9"
+        app:tint="@android:color/white"
+        app:hideMotionSpec="@animator/m3_extended_fab_hide_motion_spec"
+        app:showMotionSpec="@animator/m3_extended_fab_show_motion_spec" />
+
+    <!-- Loading indicator (optional) -->
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/moodLoading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
